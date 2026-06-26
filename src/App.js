@@ -167,7 +167,6 @@ export default function App() {
                 onClick={() => openEditModal(line)}
                 className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 relative active:scale-[0.97] transition-all cursor-pointer font-sans"
               >
-                {/* 💡 삭제 버튼 위치 수정: 우측 상단으로 이동 및 간격 조정 */}
                 <button
                   onClick={(e) => deleteLine(line.id, e)}
                   className="absolute top-2 right-4 p-2 text-gray-300 hover:text-red-500 text-[10px] font-black transition-colors z-10 font-sans"
@@ -177,7 +176,7 @@ export default function App() {
 
                 <div className="flex justify-between items-start mb-5 font-sans">
                   <div className="font-sans">
-                    <span className="bg-blue-50 text-blue-600 text-[9px] px-2 py-0.5 rounded-full font-black border border-blue-100 mb-2 inline-block uppercase tracking-wider font-sans font-sans">
+                    <span className="bg-blue-50 text-blue-600 text-[9px] px-2 py-0.5 rounded-full font-black border border-blue-100 mb-2 inline-block uppercase tracking-wider font-sans">
                       {line.provider}
                     </span>
                     <h3 className="text-xl font-black text-gray-900 leading-none tracking-tight font-sans">
@@ -195,7 +194,6 @@ export default function App() {
                       </p>
                     )}
                   </div>
-                  {/* 💡 할인 종료일 영역과 겹치지 않게 삭제 버튼을 위로 올림 */}
                   <div className="text-right mt-4 font-sans">
                     <p
                       className={`text-[12px] font-black italic mb-1 font-sans ${
@@ -213,7 +211,7 @@ export default function App() {
                     <p className="text-[9px] text-gray-300 font-black uppercase tracking-widest mb-1 font-sans">
                       할인 종료일
                     </p>
-                    <p className="font-black text-blue-600 text-lg leading-none tracking-tighter font-sans font-sans">
+                    <p className="font-black text-blue-600 text-lg leading-none tracking-tighter font-sans">
                       {line.endDate}
                     </p>
                   </div>
@@ -224,20 +222,20 @@ export default function App() {
                     key={benefit.id}
                     className="mt-3 p-4 bg-gray-50 rounded-2xl border border-gray-50 font-sans"
                   >
-                    <p className="text-[9px] font-black text-purple-600 mb-3 flex items-center gap-1 italic font-sans font-sans">
+                    <p className="text-[9px] font-black text-purple-600 mb-3 flex items-center gap-1 italic font-sans">
                       <span className="bg-purple-100 px-2 py-0.5 rounded uppercase font-sans">
                         사은품
                       </span>{' '}
                       {benefit.name}
                     </p>
-                    <div className="space-y-2 font-sans font-sans font-sans">
+                    <div className="space-y-2 font-sans">
                       {benefit.dates?.map((d) => (
                         <div
                           key={d.id}
                           className="flex justify-between items-center py-1 border-b border-white last:border-0 font-sans"
                         >
                           <span
-                            className={`text-[12px] font-bold font-sans font-sans ${
+                            className={`text-[12px] font-bold font-sans ${
                               d.isReceived
                                 ? 'text-gray-300 line-through'
                                 : 'text-gray-700 tracking-tight'
@@ -273,21 +271,21 @@ export default function App() {
 
       <button
         onClick={() => setIsModalOpen(true)}
-        className="fixed bottom-10 right-8 w-16 h-16 bg-blue-600 text-white rounded-full text-4xl shadow-2xl z-20 flex items-center justify-center active:scale-90 transition-all font-light font-sans font-sans"
+        className="fixed bottom-10 right-8 w-16 h-16 bg-blue-600 text-white rounded-full text-4xl shadow-2xl z-20 flex items-center justify-center active:scale-90 transition-all font-light font-sans"
       >
         +
       </button>
 
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/70 z-30 flex items-center justify-center p-5 backdrop-blur-md font-sans">
-          <div className="bg-white w-full rounded-[3rem] p-8 max-h-[85vh] overflow-y-auto shadow-2xl border-4 border-blue-50 font-sans font-sans font-sans">
-            <div className="flex justify-between items-center mb-8 font-sans font-sans font-sans">
-              <h2 className="text-2xl font-black text-gray-900 italic tracking-tighter uppercase font-sans font-sans font-sans">
+          <div className="bg-white w-full rounded-[3rem] p-8 max-h-[85vh] overflow-y-auto shadow-2xl border-4 border-blue-50 font-sans">
+            <div className="flex justify-between items-center mb-8 font-sans">
+              <h2 className="text-2xl font-black text-gray-900 italic tracking-tighter uppercase font-sans">
                 {editingId ? '정보 수정' : '새 회선 추가'}
               </h2>
               {formData.endDate && (
                 <span
-                  className={`text-sm font-black italic font-sans font-sans ${
+                  className={`text-sm font-black italic font-sans ${
                     getDDay(formData.endDate) <= 30
                       ? 'text-red-500'
                       : 'text-blue-500'
@@ -302,7 +300,7 @@ export default function App() {
               )}
             </div>
             <div className="space-y-5 font-sans">
-              <div className="grid grid-cols-2 gap-4 font-sans font-sans">
+              <div className="grid grid-cols-2 gap-4 font-sans">
                 <div className="space-y-1 font-sans">
                   <label className="text-[9px] font-black text-gray-300 ml-1 uppercase font-sans">
                     명의자
@@ -338,65 +336,82 @@ export default function App() {
                   <input
                     value={formData.planName}
                     placeholder="요금제 입력"
-                    className="w-full p-4 bg-gray-50 rounded-2xl text-sm font-bold outline-none font-sans font-sans"
+                    className="w-full p-4 bg-gray-50 rounded-2xl text-sm font-bold outline-none font-sans"
                     onChange={(e) =>
                       setFormData({ ...formData, planName: e.target.value })
                     }
                   />
                 </div>
-                <div className="space-y-1 font-sans font-sans">
+                <div className="space-y-1 font-sans">
                   <label className="text-[9px] font-black text-gray-300 ml-1 uppercase font-sans">
                     월 요금
                   </label>
                   <input
                     value={formData.price}
                     placeholder="숫자만 입력"
-                    className="w-full p-4 bg-gray-50 rounded-2xl text-sm font-bold outline-none font-sans font-sans"
+                    className="w-full p-4 bg-gray-50 rounded-2xl text-sm font-bold outline-none font-sans"
                     onChange={(e) =>
                       setFormData({ ...formData, price: e.target.value })
                     }
                   />
                 </div>
               </div>
-              <div className="space-y-1 font-sans font-sans font-sans">
-                <label className="text-[9px] font-black text-red-300 ml-1 uppercase font-sans font-sans">
+              <div className="space-y-1 font-sans">
+                <label className="text-[9px] font-black text-red-300 ml-1 uppercase font-sans">
                   할인 종료일
                 </label>
                 <input
                   value={formData.endDate}
                   type="date"
-                  className="w-full p-4 bg-red-50/50 text-red-600 rounded-2xl text-sm font-black outline-none border-2 border-red-50 font-sans font-sans"
+                  className="w-full p-4 bg-red-50/50 text-red-600 rounded-2xl text-sm font-black outline-none border-2 border-red-50 font-sans"
                   onChange={(e) =>
                     setFormData({ ...formData, endDate: e.target.value })
                   }
                 />
               </div>
 
+              {/* 사은품 목록 영역 */}
               {formData.benefitsList.map((benefit, bIdx) => (
                 <div
                   key={benefit.id}
-                  className="p-6 bg-purple-50 rounded-[2rem] border border-purple-100 shadow-inner mt-4 font-sans font-sans"
+                  className="p-6 bg-purple-50 rounded-[2rem] border border-purple-100 shadow-inner mt-4 font-sans"
                 >
-                  <input
-                    value={benefit.name}
-                    placeholder="사은품 이름 (예: 신세계 상품권)"
-                    className="w-full p-2 mb-4 border-b-2 border-purple-200 bg-transparent text-base font-black text-purple-700 outline-none font-sans font-sans"
-                    onChange={(e) => {
-                      const newB = [...formData.benefitsList];
-                      newB[bIdx].name = e.target.value;
-                      setFormData({ ...formData, benefitsList: newB });
-                    }}
-                  />
+                  <div className="flex justify-between items-center mb-4 border-b-2 border-purple-200">
+                    <input
+                      value={benefit.name}
+                      placeholder="사은품 이름 (예: 신세계 상품권)"
+                      className="flex-1 py-2 bg-transparent text-base font-black text-purple-700 outline-none font-sans"
+                      onChange={(e) => {
+                        const newB = [...formData.benefitsList];
+                        newB[bIdx].name = e.target.value;
+                        setFormData({ ...formData, benefitsList: newB });
+                      }}
+                    />
+                    {/* 사은품 블록 삭제 버튼 (1개 초과일 때만 보임) */}
+                    {formData.benefitsList.length > 1 && (
+                      <button
+                        onClick={() => {
+                          const newB = [...formData.benefitsList];
+                          newB.splice(bIdx, 1);
+                          setFormData({ ...formData, benefitsList: newB });
+                        }}
+                        className="text-[10px] bg-red-100 text-red-500 px-2 py-1 rounded-lg font-black hover:bg-red-200 transition-colors font-sans ml-2 shrink-0"
+                      >
+                        삭제
+                      </button>
+                    )}
+                  </div>
+                  
                   <div className="space-y-3 font-sans">
                     {benefit.dates.map((d, dIdx) => (
                       <div
                         key={d.id}
-                        className="flex gap-2 items-center font-sans font-sans font-sans"
+                        className="flex gap-2 items-center font-sans"
                       >
                         <input
                           value={d.date}
                           type="date"
-                          className="flex-1 p-4 border-2 border-white rounded-[1.2rem] text-xs bg-white font-bold outline-none shadow-sm font-sans font-sans"
+                          className="flex-1 p-4 border-2 border-white rounded-[1.2rem] text-xs bg-white font-bold outline-none shadow-sm font-sans"
                           onChange={(e) => {
                             const newB = [...formData.benefitsList];
                             newB[bIdx].dates[dIdx].date = e.target.value;
@@ -422,23 +437,40 @@ export default function App() {
                       });
                       setFormData({ ...formData, benefitsList: newB });
                     }}
-                    className="mt-4 text-[10px] bg-purple-600 text-white px-5 py-2 rounded-full font-black uppercase tracking-widest shadow-lg shadow-purple-100 font-sans font-sans font-sans"
+                    className="mt-4 text-[10px] bg-purple-600 text-white px-5 py-2 rounded-full font-black uppercase tracking-widest shadow-lg shadow-purple-100 font-sans"
                   >
                     + 날짜 추가
                   </button>
                 </div>
               ))}
+              
+              {/* 💡 새로운 사은품 덩어리를 추가하는 버튼! */}
+              <button
+                onClick={() => {
+                  const newB = [...formData.benefitsList];
+                  newB.push({
+                    id: Date.now(),
+                    name: '',
+                    dates: [{ id: Date.now() + 1, date: '', isReceived: false }],
+                  });
+                  setFormData({ ...formData, benefitsList: newB });
+                }}
+                className="w-full mt-2 p-4 border-2 border-dashed border-purple-300 text-purple-600 rounded-[2rem] font-black text-[11px] uppercase tracking-widest bg-transparent hover:bg-purple-50 transition-colors font-sans"
+              >
+                + 새로운 사은품 추가
+              </button>
+              
             </div>
-            <div className="flex gap-4 mt-10 font-sans font-sans">
+            <div className="flex gap-4 mt-10 font-sans">
               <button
                 onClick={closeModal}
-                className="flex-1 p-5 bg-gray-50 text-gray-400 rounded-3xl font-black text-xs uppercase tracking-widest font-sans font-sans"
+                className="flex-1 p-5 bg-gray-50 text-gray-400 rounded-3xl font-black text-xs uppercase tracking-widest font-sans"
               >
                 취소
               </button>
               <button
                 onClick={saveLine}
-                className="flex-1 p-5 bg-blue-600 text-white rounded-3xl font-black text-xs shadow-xl shadow-blue-100 uppercase tracking-widest font-sans font-sans active:bg-blue-700"
+                className="flex-1 p-5 bg-blue-600 text-white rounded-3xl font-black text-xs shadow-xl shadow-blue-100 uppercase tracking-widest font-sans active:bg-blue-700"
               >
                 {editingId ? '수정 완료' : '회선 등록'}
               </button>
